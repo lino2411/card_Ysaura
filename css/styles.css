@@ -1,0 +1,531 @@
+/* CSS NATIVO (Reemplazando Tailwind) */
+
+/* Fuentes y Reseteo Básico */
+:root {
+    /* Colores */
+    --color-principal: #044229; /* Verde oscuro */
+    --color-acento: #c9a957;   /* Dorado */
+    --color-fondo: #e5e7eb; /* bg-gray-200 */
+    --color-blanco: #ffffff;
+    --color-texto-principal: #374151; /* text-gray-700 */
+    --color-texto-secundario: #4b5563; /* text-gray-600 */
+    --color-texto-sutil: #6b7280; /* text-gray-500 */
+    --color-borde: #d1d5db; /* border-gray-300 */
+    --color-boton-girar: #4f46e5; /* bg-indigo-500 */
+    --color-boton-girar-hover: #4338ca; /* hover:bg-indigo-600 */
+    --color-boton-descargar: #16a34a; /* bg-green-600 */
+    --color-boton-descargar-hover: #15803d; /* hover:bg-green-700 */
+    --color-whatsapp: #25d366; /* bg-green-500 */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.5rem; /* p-6 */
+}
+
+/* --- Panel de Control --- */
+.panel-control {
+    position: fixed;
+    top: 1rem; /* top-4 */
+    right: 1rem; /* right-4 */
+    background-color: var(--color-blanco);
+    padding: 1rem; /* p-4 */
+    border-radius: 0.5rem; /* rounded-lg */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-xl */
+    z-index: 50;
+    border: 1px solid #e5e7eb; /* border-gray-200 */
+}
+
+.panel-control-titulo {
+    font-size: 0.875rem; /* text-sm */
+    font-weight: 600; /* font-semibold */
+    margin-bottom: 0.75rem; /* mb-3 */
+    color: var(--color-texto-principal);
+}
+
+.panel-control-contenido {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-control-contenido > div:not(:first-child) {
+    margin-top: 0.5rem; /* space-y-2 */
+}
+
+.panel-control label {
+    font-size: 0.75rem; /* text-xs */
+    color: var(--color-texto-secundario);
+    display: block;
+    margin-bottom: 0.25rem; /* mb-1 */
+}
+
+.panel-control input[type="color"] {
+    width: 100%;
+    height: 2rem; /* h-8 */
+    border-radius: 0.25rem; /* rounded */
+    border: 1px solid var(--color-borde);
+    cursor: pointer;
+}
+
+.panel-control-boton-wrapper {
+    padding-top: 0.5rem; /* pt-2 */
+}
+
+.panel-control-boton {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    color: var(--color-blanco);
+    font-size: 0.75rem; /* text-xs */
+    padding: 0.5rem 1rem; /* py-2 px-4 */
+    border: none;
+    border-radius: 0.375rem; /* rounded-md */
+    transition: background-color 0.3s;
+    cursor: pointer;
+}
+
+#flipCardBtn {
+    background-color: var(--color-boton-girar);
+}
+#flipCardBtn:hover {
+    background-color: var(--color-boton-girar-hover);
+}
+
+#downloadCardBtn {
+    background-color: var(--color-boton-descargar);
+}
+#downloadCardBtn:hover {
+    background-color: var(--color-boton-descargar-hover);
+}
+
+.btn-descargar {
+  background-color: yellowgreen;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+}
+
+.btn-descargar:hover {
+  background-color: var(--color-principal, #044229);
+  transform: scale(1.03);
+}
+
+
+.panel-control-nota {
+    text-align: center;
+    font-size: 10px; /* text-[10px] */
+    color: var(--color-texto-sutil);
+    margin-top: 0.5rem; /* mt-2 */
+    max-width: 150px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Estructura de la Tarjeta --- */
+.contenedor-tarjeta {
+    width: 100%;
+    max-width: 56rem; /* max-w-4xl */
+    min-height: 500px;
+    perspective: 1000px;
+}
+
+.interior-tarjeta {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+}
+
+.cara-tarjeta {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.cara-tarjeta.trasera {
+    transform: rotateY(180deg);
+}
+
+.tarjeta {
+    background-color: var(--color-blanco);
+    border-radius: 1rem; /* rounded-2xl */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* shadow-2xl */
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Contenido de la Tarjeta --- */
+.contenido-tarjeta {
+    position: relative;
+    z-index: 10;
+    padding: 2rem; /* p-8 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 400px;
+    flex-grow: 1;
+}
+
+/* --- Columna Izquierda (Imagen) --- */
+.columna-imagen {
+    width: 100%;
+    flex-shrink: 0;
+    margin-bottom: 2rem; /* mb-8 */
+}
+
+.marco-imagen {
+    display: block;
+    width: 14rem; /* w-56 */
+    height: 14rem; /* h-56 */
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 9999px; /* rounded-full */
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* shadow-lg */
+    border: 8px solid var(--color-acento); /* border-8 */
+    padding: 0.5rem; /* p-2 */
+    background-color: var(--color-acento);
+}
+
+.marco-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9999px; /* rounded-full */
+}
+
+.nota-imagen {
+    text-align: center;
+    font-size: 0.75rem; /* text-xs */
+    color: var(--color-texto-sutil);
+    margin-top: 0.75rem; /* mt-3 */
+}
+
+/* --- Columna Derecha (Info) --- */
+.columna-info {
+    width: 100%;
+    text-align: center;
+}
+
+.info-nombre {
+    font-size: 2.25rem; /* text-4xl */
+    font-weight: 700; /* font-bold */
+    margin-bottom: 0.5rem; /* mb-2 */
+    color: var(--color-principal);
+}
+
+.info-titulo {
+    font-size: 1.25rem; /* text-xl */
+    font-weight: 300; /* font-light */
+    color: var(--color-texto-secundario);
+    margin-bottom: 2rem; /* mb-8 */
+}
+
+.info-lista {
+    list-style: none;
+}
+.info-lista > li:not(:first-child) {
+    margin-top: 1rem; /* space-y-4 */
+}
+
+.info-lista-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-lista-item-icono {
+    width: 2rem; /* w-8 */
+    height: 2rem; /* h-8 */
+    border-radius: 9999px; /* rounded-full */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-principal);
+    margin-right: 0.5rem; /* space-x-2 */
+}
+
+.info-lista-item-icono.whatsapp {
+    background-color: var(--color-whatsapp);
+    margin-right: 0.5rem; /* space-x-2 */
+}
+
+.info-lista-item-icono.email,
+.info-lista-item-icono.web,
+.info-lista-item-icono.direccion {
+     margin-right: 0.75rem; /* space-x-3 */
+}
+
+
+.info-lista-item-icono svg {
+    color: var(--color-blanco);
+}
+
+.info-lista-item-icono .icono-pequeno {
+    height: 1rem; /* h-4 */
+    width: 1rem; /* w-4 */
+}
+
+.info-lista-item-icono .icono-whatsapp {
+    height: 1.25rem; /* h-5 */
+    width: 1.25rem; /* w-5 */
+}
+
+.info-lista-item span {
+    color: var(--color-texto-principal);
+}
+
+/* --- Cara Trasera --- */
+.contenido-trasero {
+    position: relative;
+    z-index: 10;
+    padding: 2rem; /* p-8 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.titulo-trasero {
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 700; /* font-bold */
+    margin-bottom: 1.5rem; /* mb-6 */
+    color: var(--color-principal);
+}
+
+.lista-trasera {
+    list-style: none;
+    font-size: 1.125rem; /* text-lg */
+    color: var(--color-texto-principal);
+}
+
+/* Estilos para el nuevo layout de la cara trasera */
+.container-trasero {
+    max-width: 56rem;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centrar verticalmente */
+    margin-top: 1.5rem;
+}
+
+.img-trasero {
+    flex-shrink: 0; /* Evitar que se encoja */
+}
+
+.img-trasero img {
+    width: 200px; /* Ajustado para mejor balance */
+    height: auto;
+    margin-right: 20px;
+    position: relative;
+    z-index: 5;
+    transform: translateZ(0);
+}
+
+.img-trasero p {
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-principal);
+    font-size: 1.25rem; /* Ajustado */
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+}
+
+.description-srvices {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 0;
+    text-align: left; /* Alinear servicios a la izquierda */
+}
+
+
+.lista-trasera > li:not(:first-child) {
+    margin-top: 1rem; /* space-y-4 */
+}
+
+.lista-trasera-item {
+    display: flex;
+    align-items: center;
+}
+
+.lista-trasera-item-viñeta {
+    width: 0.75rem; /* w-3 */
+    height: 0.75rem; /* h-3 */
+    border-radius: 9999px; /* rounded-full */
+    background-color: var(--color-acento);
+    margin-right: 0.75rem; /* space-x-3 */
+    flex-shrink: 0; /* Evitar que se encoja la viñeta */
+}
+
+/* --- Media Queries (Responsive) --- */
+@media (max-width: 767px) { /* Estilos para móvil */
+    .container-trasero {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+    .img-trasero {
+        margin-bottom: 1.5rem;
+    }
+    .img-trasero img {
+        width: 150px; /* Más pequeño en móvil */
+        margin-right: 0;
+    }
+    .img-trasero p {
+        font-size: 1.125rem;
+    }
+    .description-srvices {
+        align-items: center; /* Centrar lista en móvil */
+    }
+    .lista-trasera-item {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+
+
+@media (min-width: 768px) { /* md: */
+    .interior-tarjeta {
+        height: 550px;
+    }
+    .contenido-tarjeta {
+        flex-direction: row;
+        padding: 3rem; /* md:p-12 */
+    }
+    .contenido-tarjeta > div:not(:first-child) {
+         margin-left: 3rem; /* md:space-x-12 */
+    }
+    .columna-imagen {
+        width: 40%; /* md:w-2/5 */
+        margin-bottom: 0;
+    }
+    .marco-imagen {
+        width: 16rem; /* md:w-64 */
+        height: 16rem; /* md:h-64 */
+    }
+    .columna-info {
+        width: 60%; /* md:w-3/5 */
+        text-align: left;
+    }
+    .info-nombre {
+        font-size: 3rem; /* md:text-5xl */
+    }
+    .info-titulo {
+        font-size: 1.5rem; /* md:text-2xl */
+    }
+    .info-lista-item {
+        justify-content: flex-start;
+    }
+    .contenido-trasero {
+        padding: 3rem; /* md:p-12 */
+    }
+    .titulo-trasero {
+         font-size: 2.25rem; /* md:text-4xl */
+    }
+}
+
+@media (min-width: 1024px) { /* lg: */
+     .marco-imagen {
+        width: 20rem; /* lg:w-80 */
+        height: 20rem; /* lg:h-80 */
+    }
+}
+
+
+/* --- ESTILOS ORIGINALES (Ondas, Editables, etc.) --- */
+
+/* Estilos para los campos editables */
+[contenteditable="true"] {
+    outline: 2px dashed transparent;
+    transition: outline 0.2s;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+[contenteditable="true"]:hover,
+[contenteditable="true"]:focus {
+    outline-color: #a5b4fc; /* Un azul suave para indicar edición */
+    background-color: rgba(240, 240, 255, 0.5);
+}
+
+/* Estilos para las ondas decorativas */
+.wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: 0; /* Asegurar que estén detrás del contenido */
+}
+
+.wave svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 120px; /* Altura de la onda */
+}
+
+.wave.top {
+    top: 0;
+    transform: rotate(180deg);
+}
+
+.wave.bottom {
+    bottom: 0;
+}
+
+/* Rellenamos las capas de las ondas con nuestros colores variables */
+.wave .shape-fill-1 {
+    fill: var(--color-principal);
+}
+
+.wave .shape-fill-2 {
+    fill: var(--color-acento);
+}
+
+/* Ocultamos el input de archivo */
+#imageUpload {
+    display: none;
+}
+
+/* El marco de la imagen será clickeable */
+.image-frame {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-frame:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
